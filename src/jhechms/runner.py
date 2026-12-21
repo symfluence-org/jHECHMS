@@ -18,15 +18,11 @@ import pandas as pd
 import xarray as xr
 
 from symfluence.core.exceptions import ModelExecutionError, symfluence_error_handler
-
-from ._symfluence_compat import (
-    BaseModelRunner,
-    ObservationLoaderMixin,
-    SpatialModeDetectionMixin,
-    SpatialOrchestrator,
-    calculate_catchment_area_km2,
-    create_netcdf_encoding,
-)
+from symfluence.core.geometry_utils import calculate_catchment_area_km2
+from symfluence.core.modeling.base import BaseModelRunner
+from symfluence.core.modeling.execution import SpatialOrchestrator
+from symfluence.core.modeling.mixins import ObservationLoaderMixin, SpatialModeDetectionMixin
+from symfluence.core.modeling.netcdf_utils import create_netcdf_encoding
 
 # Only used to pick the default backend; jax itself is imported where the JAX
 # path runs, so importing this module stays cheap.

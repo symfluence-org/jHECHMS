@@ -15,7 +15,7 @@ import numpy as np
 
 from jhechms.parameters import DEFAULT_PARAMS, PARAM_BOUNDS
 
-from .._symfluence_compat import BaseParameterManager
+from symfluence.core.calibration.parameters.base_parameter_manager import BaseParameterManager
 
 
 class HecHmsParameterManager(BaseParameterManager):
@@ -74,7 +74,9 @@ class HecHmsParameterManager(BaseParameterManager):
         1. HECHMS_PARAM_BOUNDS from config (user-specified overrides)
         2. Registry defaults for any parameters not in config
         """
-        from .._symfluence_compat import get_hechms_bounds
+        from symfluence.core.calibration.parameters.parameter_bounds_registry import (
+            get_hechms_bounds,
+        )
         bounds = get_hechms_bounds()
 
         config_bounds = self._get_config_value(

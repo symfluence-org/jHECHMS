@@ -15,11 +15,9 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from ._symfluence_compat import (
-    BaseModelPreProcessor,
-    SpatialModeDetectionMixin,
-    create_netcdf_encoding,
-)
+from symfluence.core.modeling.base import BaseModelPreProcessor
+from symfluence.core.modeling.mixins import SpatialModeDetectionMixin
+from symfluence.core.modeling.netcdf_utils import create_netcdf_encoding
 
 
 class HecHmsPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # type: ignore[misc]
@@ -106,7 +104,7 @@ class HecHmsPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # t
         Tries model-ready store first, falls back to basin_averaged_data.
         Handles multi-file (monthly chunked) and single-file forcing data.
         """
-        from ._symfluence_compat import ForcingDataProcessor
+        from symfluence.core.modeling.utilities import ForcingDataProcessor
 
         fdp = ForcingDataProcessor(self.config, self.logger)
 
@@ -220,7 +218,7 @@ class HecHmsPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # t
 
     def _calculate_pet(self, forcing_data: Dict[str, Any]) -> Dict[str, Any]:
         """Calculate PET using the Oudin method (or Hamon fallback)."""
-        from ._symfluence_compat import PETCalculatorMixin
+        from symfluence.core.modeling.mixins.pet_calculator import PETCalculatorMixin
 
         temp = forcing_data['temp']
         time_index = forcing_data['time']

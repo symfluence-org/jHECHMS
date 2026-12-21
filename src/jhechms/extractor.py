@@ -14,7 +14,7 @@ from typing import Dict, List, cast
 import pandas as pd
 import xarray as xr
 
-from ._symfluence_compat import ModelResultExtractor
+from symfluence.core.modeling.base import ModelResultExtractor
 
 
 class HecHmsResultExtractor(ModelResultExtractor):
