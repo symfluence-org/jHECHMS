@@ -14,7 +14,7 @@ implementation, and degrades to None rather than to "score everything".
 import pandas as pd
 import pytest
 
-from jhechms._symfluence_compat import InMemoryModelWorker
+from symfluence.core.calibration.workers.inmemory_worker import InMemoryModelWorker
 from jhechms.calibration.worker import _calibration_slice
 
 WARMUP = 365

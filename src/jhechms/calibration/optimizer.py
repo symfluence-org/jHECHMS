@@ -15,7 +15,8 @@ from typing import Any, Dict, Optional
 import numpy as np
 import pandas as pd
 
-from .._symfluence_compat import BaseModelOptimizer, calculate_all_metrics
+from symfluence.core.calibration.optimizers.base_model_optimizer import BaseModelOptimizer
+from symfluence.core.metrics.metrics import calculate_all_metrics
 
 
 class HecHmsModelOptimizer(BaseModelOptimizer):
